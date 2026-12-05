@@ -58,8 +58,32 @@ const keysPressed = new Set();
 document.addEventListener("keydown", function(event) {
     keysPressed.add(event.key);
 });
+function checkPortal(key) {
+if (playerRow === 10 && playerCol === 0 && key === "ArrowLeft") {
+    playerCol = 19;
+playerX = playerCol * tileSize;
+return true;
+}
+else if ( playerRow === 10 && playerCol === 19 && key === "ArrowRight"){
+    playerCol = 0;
+    playerX = playerCol * tileSize;
+    return true;
+}
+else if ( playerRow === 0 && playerCol === 10 && key === "ArrowUp") {
+    playerRow = 19;
+    playerY = playerRow * tileSize;
+    return true;
+}
+else if (playerRow === 19 && playerCol === 10 && key === "ArrowDown") {
+    playerRow = 0;
+    playerY = playerRow * tileSize;
+    return true;
+}
+return false;
+}
 function movePlayer() {
     for (const key of [...keysPressed].reverse()) {
+    if ( checkPortal(key)) break;
     if (key === ("ArrowUp") && canMove(playerRow - 1, playerCol)) {
         playerRow--;
         drawGame();
