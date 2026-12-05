@@ -29,6 +29,20 @@ const maze = [
                [1,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,1,0,0,1],
                [1,1,1,1,1,1,1,1,1,1,5,1,1,1,1,1,1,1,1,1]
 ];
+//collectibles
+let gems = [];
+ function placeGems() {
+    for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols;  c++) { 
+    if (maze[r][c] === 0) {
+        gems.push({row: r, col: c});
+    }
+        }
+    
+    }
+ }
+ placeGems();
+ console.log(gems);
 function drawGame() {
     ctx.clearRect (0, 0, canvas.width, canvas.height);
 
@@ -44,6 +58,14 @@ for (let r =0; r < rows; r++) {
         }
     }
 }
+for (let gem of gems) {
+    let gemX = gem.col * tileSize + tileSize / 2;
+    let gemY = gem.row * tileSize + tileSize / 2;
+    ctx.beginPath();
+    ctx.arc(gemX, gemY, 2, 0, Math.PI * 2);
+    ctx.fillStyle = "white";
+    ctx.fill();
+}
 ctx.fillStyle = "yellow";
 ctx.fillRect(playerX, playerY, tileSize, tileSize);
 }
@@ -58,6 +80,14 @@ const keysPressed = new Set();
 document.addEventListener("keydown", function(event) {
     keysPressed.add(event.key);
 });
+function collectGem() {
+    for (let i = 0; i < gems.length; i++) {
+        if (gems[i].row === playerRow && gems[i].col === playerCol) {
+            gems.splice(i, 1);
+            break;
+        }
+    }
+}
 function checkPortal(key) {
 if (playerRow === 10 && playerCol === 0 && key === "ArrowLeft") {
     playerCol = 19;
@@ -121,6 +151,11 @@ function animate(currentTime) {
         }
 
 updatePlayerPosition(deltaTime); 
+if (playerX === playerCol * tileSize &&
+    playerY === playerRow * tileSize) {
+        collectGem();
+    }
+
     drawGame();
     requestAnimationFrame(animate);
 }
