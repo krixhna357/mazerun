@@ -5,6 +5,8 @@ const rows = 20;
 const cols = 20;
 let playerRow = 13;
 let playerCol = 12;
+let playerX = playerCol * tileSize;
+let playerY = playerRow * tileSize;
 const maze = [ 
                [1,1,1,1,1,1,1,1,1,1,5,1,1,1,1,1,1,1,1,1],
                [1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
@@ -43,7 +45,7 @@ for (let r =0; r < rows; r++) {
     }
 }
 ctx.fillStyle = "yellow";
-ctx.fillRect(playerCol * tileSize, playerRow * tileSize, tileSize, tileSize);
+ctx.fillRect(playerX, playerY, tileSize, tileSize);
 }
 drawGame();
 function canMove (row, col) {
@@ -54,20 +56,66 @@ function canMove (row, col) {
 }
 const keysPressed = new Set();
 document.addEventListener("keydown", function(event) {
-if (event.key==="ArrowUp" && canMove(playerRow - 1, playerCol)) {
-    playerRow--;
-    drawGame();
-}
-else if (event.key === "ArrowDown" && canMove (playerRow + 1, playerCol)) {
-    playerRow++;
-    drawGame();
-}
-else if (event.key ==="ArrowLeft" && canMove  (playerRow,playerCol - 1)) {
+    keysPressed.add(event.key);
+});
+function movePlayer() {
+    for (const key of [...keysPressed].reverse()) {
+    if (key === ("ArrowUp") && canMove(playerRow - 1, playerCol)) {
+        playerRow--;
+        drawGame();
+        break;
+    }
+    else if (key === ("ArrowDown") && canMove(playerRow + 1, playerCol)) {
+        playerRow++;
+        drawGame();
+        break;
+    }
+
+else if (key === ("ArrowLeft") && canMove  (playerRow,playerCol - 1)) {
     playerCol--;
     drawGame();
+    break;
 }
-else if (event.key === "ArrowRight" && canMove (playerRow, playerCol + 1)) {
+else if (key === ("ArrowRight") && canMove (playerRow, playerCol + 1)) {
     playerCol++;
     drawGame();
+    break;
 }
-}); 
+}
+}
+document.addEventListener("keyup", function(event) {
+    keysPressed.delete(event.key);
+});
+let lastTime = 0;
+function animate(currentTime) {
+    const deltaTime = Math.min(currentTime - lastTime, 50);
+    lastTime = currentTime;
+  
+     if (playerX === playerCol * tileSize &&
+        playerY === playerRow * tileSize) {
+            movePlayer();
+        }
+
+updatePlayerPosition(deltaTime); 
+    drawGame();
+    requestAnimationFrame(animate);
+}
+function updatePlayerPosition(deltaTime) {
+    const targetX = playerCol * tileSize;
+    const targetY = playerRow * tileSize; 
+    const distance = (tileSize / 100) * deltaTime;
+
+    if (playerX < targetX) {
+        playerX = Math.min(playerX + distance, targetX);
+  }
+ else if (playerX > targetX) {
+          playerX = Math.max(playerX - distance, targetX);
+} 
+if (playerY < targetY) {
+    playerY = Math.min(playerY + distance, targetY);
+  }
+  else if (playerY > targetY) {
+    playerY = Math.max(playerY - distance, targetY);
+  }
+}
+requestAnimationFrame(animate);
