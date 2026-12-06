@@ -12,3 +12,8 @@ canvas {
     display: block;
     margin: 20px auto;
 }
+#score {
+color : #22D3EE;
+font-size : 24px;
+font-weight : bold;
+}

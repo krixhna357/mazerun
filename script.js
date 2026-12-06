@@ -31,6 +31,8 @@ const maze = [
 ];
 //collectibles
 let gems = [];
+let score = 0;
+let scoreDisplay = document.getElementById("score");
  function placeGems() {
     for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols;  c++) { 
@@ -84,6 +86,8 @@ function collectGem() {
     for (let i = 0; i < gems.length; i++) {
         if (gems[i].row === playerRow && gems[i].col === playerCol) {
             gems.splice(i, 1);
+            score = score+ 3;
+            scoreDisplay.textContent = score;
             break;
         }
     }
