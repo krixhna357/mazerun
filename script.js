@@ -31,6 +31,44 @@ const maze = [
 ];
 //collectibles
 let gems = [];
+let monsters = [
+{ 
+name: "Candy Corn",
+row: 11,
+col:10,
+color: "#FF6F00"
+},
+{
+name: "Whiskers",
+row: 11,
+col: 11,
+color: "rgb(41, 35, 33)"
+},
+{
+name: " Candlefang",
+row: 11,
+col: 12,
+color: "#FFB07C"
+},
+{
+name:"Toodstool",
+row: 11,
+col: 13,
+color: "rgb(75, 83, 32)"
+}
+];
+let candyCornImg = new Image();
+candyCornImg.src = "assets/candycorn.png";
+let whiskersImg = new Image();
+whiskersImg.src = "assets/whiskers.png";
+let candleFangImg = new Image();
+candleFangImg.src = "assets/candlefang.png";
+let toodStoolImg = new Image();
+toodStoolImg.src = "assets/toodstool.png";
+monsters[0].image = candyCornImg;
+monsters[1].image = whiskersImg;
+monsters[2].image = candleFangImg;
+monsters[3].image = toodStoolImg;
 let score = 0;
 let scoreDisplay = document.getElementById("score");
  function placeGems() {
@@ -67,6 +105,11 @@ for (let gem of gems) {
     ctx.arc(gemX, gemY, 2, 0, Math.PI * 2);
     ctx.fillStyle = "white";
     ctx.fill();
+}
+for (let monster of monsters) {
+  let   monsterX = monster.col * tileSize
+  let   monsterY = monster.row * tileSize
+  ctx.drawImage(monster.image, monsterX, monsterY, tileSize, tileSize,);
 }
 ctx.fillStyle = "yellow";
 ctx.fillRect(playerX, playerY, tileSize, tileSize);
