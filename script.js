@@ -70,6 +70,21 @@ monsters[1].image = whiskersImg;
 monsters[2].image = candleFangImg;
 monsters[3].image = toodStoolImg;
 let score = 0;
+let level = 1;
+let playerSpeed = tileSize / 100;
+let monsterSpeed = playerSpeed * (1 + level * 0.2);
+for( let monster of monsters) {
+monster.x = monster.col * tileSize;
+monster.y = monster.row * tileSize;
+monster.rowDirection = 0
+monster.colDirection = 0
+}
+const directions = [
+    {row: -1, col: 0},
+    {row: 1, col: 0},
+    {row: 0, col: -1},
+    {row: 0, col: 1}
+ ];
 let scoreDisplay = document.getElementById("score");
  function placeGems() {
     for (let r = 0; r < rows; r++) {
@@ -107,8 +122,8 @@ for (let gem of gems) {
     ctx.fill();
 }
 for (let monster of monsters) {
-  let   monsterX = monster.col * tileSize
-  let   monsterY = monster.row * tileSize
+  let monsterX = monster.x;
+  let monsterY = monster.y;
   ctx.drawImage(monster.image, monsterX, monsterY, tileSize, tileSize,);
 }
 ctx.fillStyle = "yellow";
@@ -125,6 +140,54 @@ const keysPressed = new Set();
 document.addEventListener("keydown", function(event) {
     keysPressed.add(event.key);
 });
+function getValidDirections(monster) {
+    let validDirections = [];
+    for (let direction of directions) {
+        let nextRow = monster.row + direction.row;
+        let nextCol = monster.col + direction.col;
+        if (canMove(nextRow, nextCol)) {
+            validDirections.push(direction);
+         }
+   }
+return validDirections;
+}
+function chooseMonsterDirection(monster) {
+    let available = getValidDirections(monster);
+    if (available.length === 0) {
+        monster.rowDirection = 0;
+        monster.colDirection = 0;
+        return;
+    }
+    let randomIndex = Math.floor(Math.random() * available.length);
+    let chosenDirection = available[randomIndex];
+    monster.rowDirection = chosenDirection.row
+    monster.colDirection = chosenDirection.col
+}
+function updateMonsters (deltaTime) {
+for (let monster of monsters) {
+    let distance = monsterSpeed * deltaTime;
+    if (monster.x === monster.col * tileSize && monster.y === monster.row * tileSize) {
+        chooseMonsterDirection(monster);
+    monster.row += monster.rowDirection;
+    monster.col += monster.colDirection;
+
+    }
+    let targetX = monster.col * tileSize
+    let targetY = monster.row * tileSize
+    if (monster.x < targetX) {
+    monster.x = Math.min(monster.x + distance, targetX);
+    }
+    else if (monster.x > targetX) {
+        monster.x = Math.max(monster.x - distance, targetX);
+    }
+    if (monster.y < targetY) {
+        monster.y = Math.min(monster.y + distance, targetY);
+    }
+    else if (monster.y > targetY) {
+        monster.y = Math.max (monster.y - distance, targetY);
+    }
+  }
+}
 function collectGem() {
     for (let i = 0; i < gems.length; i++) {
         if (gems[i].row === playerRow && gems[i].col === playerCol) {
@@ -198,6 +261,7 @@ function animate(currentTime) {
         }
 
 updatePlayerPosition(deltaTime); 
+updateMonsters(deltaTime);
 if (playerX === playerCol * tileSize &&
     playerY === playerRow * tileSize) {
         collectGem();
