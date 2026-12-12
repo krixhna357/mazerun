@@ -73,6 +73,8 @@ let score = 0;
 let level = 1;
 let playerSpeed = tileSize / 100;
 let monsterSpeed = playerSpeed * (0.5 + level * 0.1);
+let detectionRange = 3;
+let gameStarted = false;
 for( let monster of monsters) {
 monster.x = monster.col * tileSize;
 monster.y = monster.row * tileSize;
@@ -237,22 +239,26 @@ function movePlayer() {
     if (key === ("ArrowUp") && canMove(playerRow - 1, playerCol)) {
         playerRow--;
         drawGame();
+        gameStarted = true;
         break;
     }
     else if (key === ("ArrowDown") && canMove(playerRow + 1, playerCol)) {
         playerRow++;
         drawGame();
+        gameStarted = true;
         break;
     }
 
 else if (key === ("ArrowLeft") && canMove  (playerRow,playerCol - 1)) {
     playerCol--;
     drawGame();
+    gameStarted = true;
     break;
 }
 else if (key === ("ArrowRight") && canMove (playerRow, playerCol + 1)) {
     playerCol++;
     drawGame();
+    gameStarted = true;
     break;
 }
 }
@@ -271,7 +277,9 @@ function animate(currentTime) {
         }
 
 updatePlayerPosition(deltaTime); 
+if (gameStarted === true) {
 updateMonsters(deltaTime);
+}
 if (playerX === playerCol * tileSize &&
     playerY === playerRow * tileSize) {
         collectGem();
