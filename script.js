@@ -72,7 +72,7 @@ monsters[3].image = toodStoolImg;
 let score = 0;
 let level = 1;
 let playerSpeed = tileSize / 100;
-let monsterSpeed = playerSpeed * (1 + level * 0.2);
+let monsterSpeed = playerSpeed * (0.5 + level * 0.1);
 for( let monster of monsters) {
 monster.x = monster.col * tileSize;
 monster.y = monster.row * tileSize;
@@ -158,6 +158,16 @@ function chooseMonsterDirection(monster) {
         monster.colDirection = 0;
         return;
     }
+    let forwardDirections = [];
+for (let direction of available) {
+let isReverse = (direction.row === -monster.rowDirection && direction.col === -monster.colDirection);
+if  (!isReverse) {
+    forwardDirections.push(direction);
+}
+}
+if (forwardDirections.length > 0) {
+    available = forwardDirections;
+}
     let randomIndex = Math.floor(Math.random() * available.length);
     let chosenDirection = available[randomIndex];
     monster.rowDirection = chosenDirection.row
