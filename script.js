@@ -75,6 +75,7 @@ let playerSpeed = tileSize / 100;
 let monsterSpeed = playerSpeed * (0.5 + level * 0.1);
 let detectionRange = 3;
 let gameStarted = false;
+let randomMonsterIndex = Math.floor(Math.random() * monsters.length);
 for( let monster of monsters) {
 monster.x = monster.col * tileSize;
 monster.y = monster.row * tileSize;
@@ -142,6 +143,39 @@ const keysPressed = new Set();
 document.addEventListener("keydown", function(event) {
     keysPressed.add(event.key);
 });
+function getPathDistance (startRow, startCol) {
+        let queue = [{row: startRow, col: startCol, distance: 0}];
+        let visited = new Set();
+        visited.add(startRow + "," + startCol);
+        while (queue.length > 0) {
+let current = queue.shift();
+if (current.row === playerRow && current.col === playerCol)
+    return current.distance;
+for (let direction of directions) {
+    let nextRow = current.row + direction.row;
+    let nextCol = current.col + direction.col;
+    if (!canMove(nextRow, nextCol)) {
+    continue;
+    }
+    let tileKey = nextRow + "," + nextCol;
+    if (visited.has(tileKey)) {
+    continue;
+    }
+    visited.add(tileKey);
+    queue.push({
+        row: nextRow,
+        col: nextCol,
+        distance: current.distance + 1
+    })
+      }
+    }
+return Infinity;
+}
+function getPlayerDistance (monster) {
+let rowDistance = Math.abs(playerRow - monster.row);
+let colDistance = Math.abs(playerCol - monster.col);
+return rowDistance + colDistance;
+}
 function getValidDirections(monster) {
     let validDirections = [];
     for (let direction of directions) {
@@ -153,13 +187,43 @@ function getValidDirections(monster) {
    }
 return validDirections;
 }
+function getChaseDirection(monster, available) {
+let bestDirection = null
+let shortestDistance = Infinity
+for (let direction of available) {
+let nextRow = monster.row + direction.row;
+let nextCol = monster.col + direction.col;
+let distance = getPathDistance(nextRow, nextCol);
+if (distance < shortestDistance) {
+    shortestDistance =distance;
+    bestDirection = direction;
+}
+}
+return bestDirection;
+}
 function chooseMonsterDirection(monster) {
     let available = getValidDirections(monster);
+    
+
+    let playerDistance = getPlayerDistance(monster);
+    let playerNearby = playerDistance <= detectionRange;
+    let canChase = monster !== monsters[randomMonsterIndex];
+    let shouldChase = playerNearby && canChase;
     if (available.length === 0) {
         monster.rowDirection = 0;
         monster.colDirection = 0;
         return;
     }
+    if (shouldChase) {
+        let chaseDirection = getChaseDirection(monster, available);
+
+        if (chaseDirection !== null) {
+            monster.rowDirection = chaseDirection.row;
+            monster.colDirection = chaseDirection.col;
+            return;
+        }
+    }
+
     let forwardDirections = [];
 for (let direction of available) {
 let isReverse = (direction.row === -monster.rowDirection && direction.col === -monster.colDirection);
