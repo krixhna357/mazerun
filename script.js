@@ -76,6 +76,8 @@ let monsterSpeed = playerSpeed * (0.5 + level * 0.1);
 let detectionRange = 5;
 let escapeRange = 7;
 let gameStarted = false;
+let gameOver = false;
+let caughtBy = null;
 let randomMonsterIndex = Math.floor(Math.random() * monsters.length);
 for( let monster of monsters) {
 monster.x = monster.col * tileSize;
@@ -268,6 +270,17 @@ for (let monster of monsters) {
     }
   }
 }
+function checkCollision () {
+    for (let monster of monsters) {
+        let distanceX = Math.abs(playerX - monster.x);
+        let distanceY = Math.abs(playerY - monster.y);
+      if (distanceX < tileSize && distanceY < tileSize) {
+        caughtBy = monster;
+        gameOver = true;
+        return;
+      }
+    }
+}
 function collectGem() {
     for (let i = 0; i < gems.length; i++) {
         if (gems[i].row === playerRow && gems[i].col === playerCol) {
@@ -347,6 +360,12 @@ function animate(currentTime) {
 updatePlayerPosition(deltaTime); 
 if (gameStarted === true) {
 updateMonsters(deltaTime);
+checkCollision();
+}
+
+if (gameOver === true) {
+    drawGame();
+    return;
 }
 if (playerX === playerCol * tileSize &&
     playerY === playerRow * tileSize) {
