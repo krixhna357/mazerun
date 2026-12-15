@@ -93,6 +93,12 @@ const directions = [
     {row: 0, col: 1}
  ];
 let scoreDisplay = document.getElementById("score");
+let defeatScrean = document.getElementById ("defeatScreen");
+let defeatMonster = document.getElementById ("defeatMonster");
+let defeatMessage = document.getElementById ("defeatMessage");
+let finalScore = document.getElementById ("finalScore");
+let finalLevel = document.getElementById ("finalLevel");
+let restartButton = document.getElementById ("restartButton");
  function placeGems() {
     for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols;  c++) { 
@@ -270,6 +276,17 @@ for (let monster of monsters) {
     }
   }
 }
+restartButton.addEventListener("click", function() {
+    location.reload();
+});
+function showDefeatScreen () {
+defeatMonster.src = caughtBy.image.src;
+defeatMessage.textContent = caughtBy.name + " caught you!";
+finalScore.textContent = "Score: " + score;
+finalLevel.textContent = "Level: " + level;
+canvas.hidden = true;
+defeatScreen.hidden = false;
+}
 function checkCollision () {
     for (let monster of monsters) {
         let distanceX = Math.abs(playerX - monster.x);
@@ -365,6 +382,7 @@ checkCollision();
 
 if (gameOver === true) {
     drawGame();
+    showDefeatScreen();
     return;
 }
 if (playerX === playerCol * tileSize &&

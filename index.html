@@ -9,7 +9,15 @@
 </head>
 <body>
 <h1>MazeRun</h1>
-<p>Score: <span id="score">0</span></span></p>
+<p>Score: <span id="score">0</span></p>
 <canvas id="gameCanvas" width="480" height="480"></canvas>
+<div id="defeatScreen" hidden>
+    <h2>WOMP WOMP!</h2>
+    <img id="defeatMonster" src="assets/candycorn.png" alt="Monster" width="120">
+    <p id="defeatMessage">Candy Corn caught you!"</p>
+    <p id="finalScore">Score: 0</p>
+    <p id="finalLevel">Level: 1</p>
+    <button id="restartButton" type="button">Try Again</button>
+</div>
 </body>
 </html>
