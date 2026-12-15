@@ -73,7 +73,8 @@ let score = 0;
 let level = 1;
 let playerSpeed = tileSize / 100;
 let monsterSpeed = playerSpeed * (0.5 + level * 0.1);
-let detectionRange = 3;
+let detectionRange = 5;
+let escapeRange = 7;
 let gameStarted = false;
 let randomMonsterIndex = Math.floor(Math.random() * monsters.length);
 for( let monster of monsters) {
@@ -81,6 +82,7 @@ monster.x = monster.col * tileSize;
 monster.y = monster.row * tileSize;
 monster.rowDirection = 0
 monster.colDirection = 0
+monster.isChasing = false;
 }
 const directions = [
     {row: -1, col: 0},
@@ -208,7 +210,9 @@ function chooseMonsterDirection(monster) {
     let playerDistance = getPlayerDistance(monster);
     let playerNearby = playerDistance <= detectionRange;
     let canChase = monster !== monsters[randomMonsterIndex];
-    let shouldChase = playerNearby && canChase;
+    let keepChasing = monster.isChasing && playerDistance <= escapeRange;
+    let shouldChase = (playerNearby || keepChasing) && canChase;
+    monster.isChasing = shouldChase;
     if (available.length === 0) {
         monster.rowDirection = 0;
         monster.colDirection = 0;
