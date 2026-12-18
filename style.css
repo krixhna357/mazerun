@@ -83,5 +83,10 @@ font-weight : bold;
     font-weight: bold;
     cursor: pointer;
     margin-top: 15px;
-
+}
+.gameLayout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
 }
