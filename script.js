@@ -100,13 +100,29 @@ let finalScore = document.getElementById ("finalScore");
 let finalLevel = document.getElementById ("finalLevel");
 let restartButton = document.getElementById ("restartButton");
  function placeGems() {
-    for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols;  c++) { 
-    if (maze[r][c] === 0) {
-        gems.push({row: r, col: c});
-    }
+    let gemPositions = [
+        [1,5],[1,6],[1,7],[1,8],[1,9],
+        [1,10],[1,11],[1,12],[1,13],[1,14],
+        [1,15],[1,16],[1,17],[1,18],[2,5],
+
+        [4,1],[4,2],[4,3],[5,1],[5,2],
+        [5,3],[6,1],[6,2],[6,3],[8,1],
+        [8,2],[8,3],[8,4],[8,5],[9,1],
+
+        [3,17],[3,18],[4,17],[4,18],[5,17],
+        [5,18],[6,17],[6,18],[7,17],[8,17],
+        [8,18],[9,17],[9,18],[10,17],[10,18],
+
+        [17,1],[17,2],[17,3],[17,4],[17,5],
+        [17,6],[17,7],[18,1],[18,2],[18,10],
+        [18,11],[18,12],[18,13],[18,14],[18,15],
+    ];
+    for (let position of gemPositions) {
+        let row = position[0];
+        let col = position[1];
+        if (maze[row][col] === 0) {
+gems.push ({row: row, col: col});
         }
-    
     }
  }
  placeGems();
