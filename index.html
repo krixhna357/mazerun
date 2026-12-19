@@ -11,6 +11,13 @@
 <h1>MazeRun</h1>
 <p>Score: <span id="score">0</span></p>
 <div class="gameLayout">
+<div id="victoryScreen" hidden>
+    <h2>U DID IT!</h2>
+    <p>All gems collected!</p>
+    <p id="victoryScore">Score: 0</p>
+    <p id="victoryLevel">Level: 1</p>
+    <button id="nextLevelButton">Next Level</button>
+</div>
 <canvas id="gameCanvas" width="480" height="480"></canvas>
 <div id="defeatScreen" hidden>
     <h2>WOMP WOMP!</h2>

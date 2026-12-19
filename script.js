@@ -99,6 +99,9 @@ let defeatMessage = document.getElementById ("defeatMessage");
 let finalScore = document.getElementById ("finalScore");
 let finalLevel = document.getElementById ("finalLevel");
 let restartButton = document.getElementById ("restartButton");
+let victoryScreen = document.getElementById ("victoryScreen");
+let victryScore = document.getElementById ("victoryScore");
+let victoryLevel = document.getElementById ("victoryLevel");
  function placeGems() {
     let gemPositions = [
         [1,5],[1,6],[1,7],[1,8],[1,9],
@@ -303,6 +306,11 @@ finalLevel.textContent = "Level: " + level;
 canvas.hidden = true;
 defeatScreen.hidden = false;
 }
+function showVictoryScreen() {
+    victoryScore.textContent = "Score: " + score;
+    victoryLevel.textContent = "Level: " + level;
+    victoryScreen.hidden = false;
+}
 function checkCollision () {
     for (let monster of monsters) {
         let distanceX = Math.abs(playerX - monster.x);
@@ -320,6 +328,9 @@ function collectGem() {
             gems.splice(i, 1);
             score = score+ 3;
             scoreDisplay.textContent = score;
+            if (gems.length === 0) {
+                console.log("U DID IT!");
+            }
             break;
         }
     }
@@ -405,7 +416,11 @@ if (playerX === playerCol * tileSize &&
     playerY === playerRow * tileSize) {
         collectGem();
     }
-
+if (gems.length === 0) {
+    showVictoryScreen();
+    drawGame();
+    return;
+}
     drawGame();
     requestAnimationFrame(animate);
 }

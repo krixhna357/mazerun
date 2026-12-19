@@ -17,27 +17,7 @@ color : #22D3EE;
 font-size : 24px;
 font-weight : bold;
 }
-#defeatScreen {
-    background-color: #141414;
-    border: 2px solid #A855F7;
-    border-radius: 12px;
-    max-width: 480px;
-    padding: 25px;
-    margin: 20px auto;
-    text-align: center;
-    box-sizing: border-box;
-}
-#defeatScreen {
-    background-color: #141414;
-    border: 2px solid #A855F7;
-    border-radius: 12px;
-    max-width: 480px;
-    padding: 25px;
-    margin: 20px auto;
-    text-align: center;
-    box-sizing: border-box;
-}
-#defeatScreen {
+#defeatScreen, #victoryScreen {
     background-color: #141414;
     border: 2px solid #A855F7;
     border-radius: 12px;
@@ -89,4 +69,7 @@ font-weight : bold;
     align-items: center;
     justify-content: center;
     gap: 30px;
+}
+#victoryScreen h2 {
+    color: #22C55E;
 }
