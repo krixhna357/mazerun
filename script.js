@@ -82,6 +82,8 @@ let randomMonsterIndex = Math.floor(Math.random() * monsters.length);
 for( let monster of monsters) {
 monster.x = monster.col * tileSize;
 monster.y = monster.row * tileSize;
+monster.spawnRow = monster.row;
+monster.spawnCol = monster.col;
 monster.rowDirection = 0
 monster.colDirection = 0
 monster.isChasing = false;
@@ -298,6 +300,41 @@ for (let monster of monsters) {
 restartButton.addEventListener("click", function() {
     location.reload();
 });
+nextLevelButton.addEventListener("click", function() {
+    nextLevel();
+});
+function nextLevel() {
+if (level >= 3) {
+    return;
+}
+    level++;
+    playerRow = 13;
+    playerCol = 12;
+   playerX = playerCol * tileSize;
+   playerY = playerRow * tileSize;
+   gameStarted = false;
+   gameOver = false;
+   caughtBy = null;
+   keysPressed.clear();
+   for (let monster of monsters) {
+    monster.row = monster.spawnRow;
+    monster.col = monster.spawnCol;
+    monster.x = monster.col * tileSize;
+    monster.y = monster.row * tileSize;
+    monster.rowDirection = 0;
+    monster.colDirection = 0;
+    monster.isChasing = false;
+   }
+   monsterSpeed = playerSpeed * (0.35 + level * 0.1);
+   gems.length = 0;
+   placeGems();
+   victoryScreen.hidden = true;
+   defeatScreen.hidden = true;
+   canvas.hidden = false;
+   lastTime = performance.now();
+   drawGame();
+   requestAnimationFrame(animate);
+}
 function showDefeatScreen () {
 defeatMonster.src = caughtBy.image.src;
 defeatMessage.textContent = caughtBy.name + " caught you!";
