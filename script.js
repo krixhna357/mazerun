@@ -72,7 +72,7 @@ monsters[3].image = toodStoolImg;
 let score = 0;
 let level = 1;
 let playerSpeed = tileSize / 100;
-let monsterSpeed = playerSpeed * (0.35 + level * 0.1);
+let monsterSpeed = playerSpeed * 0.45;
 let detectionRange = 5;
 let escapeRange = 7;
 let gameStarted = false;
@@ -325,7 +325,12 @@ if (level >= 3) {
     monster.colDirection = 0;
     monster.isChasing = false;
    }
-   monsterSpeed = playerSpeed * (0.35 + level * 0.1);
+ if (level === 2) {
+    monsterSpeed = playerSpeed * 0.50;
+ }
+ else if (level === 3) {
+    monsterSpeed = playerSpeed * 0.65;
+ }
    gems.length = 0;
    placeGems();
    victoryScreen.hidden = true;
