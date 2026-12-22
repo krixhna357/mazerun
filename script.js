@@ -65,6 +65,12 @@ let candleFangImg = new Image();
 candleFangImg.src = "assets/candlefang.png";
 let toodStoolImg = new Image();
 toodStoolImg.src = "assets/toodstool.png";
+let weaponImg = new Image();
+weaponImg.src = "assets/weapon.png";
+let weaponRow = 1;
+let weaponCol = 18;
+let weaponAvailable = true;
+let hasWeapon = false;
 monsters[0].image = candyCornImg;
 monsters[1].image = whiskersImg;
 monsters[2].image = candleFangImg;
@@ -84,6 +90,7 @@ monster.x = monster.col * tileSize;
 monster.y = monster.row * tileSize;
 monster.spawnRow = monster.row;
 monster.spawnCol = monster.col;
+monster.active = true;
 monster.rowDirection = 0
 monster.colDirection = 0
 monster.isChasing = false;
@@ -155,13 +162,22 @@ for (let gem of gems) {
     ctx.fillStyle = "white";
     ctx.fill();
 }
+if (weaponAvailable === true) {
+ctx.drawImage(weaponImg, weaponCol * tileSize, weaponRow * tileSize, tileSize, tileSize);
+}
 for (let monster of monsters) {
+ if (monster.active === false) {
+    continue;
+ }
   let monsterX = monster.x;
   let monsterY = monster.y;
   ctx.drawImage(monster.image, monsterX, monsterY, tileSize, tileSize,);
 }
 ctx.fillStyle = "yellow";
 ctx.fillRect(playerX, playerY, tileSize, tileSize);
+if (hasWeapon === true) {
+    ctx.drawImage(weaponImg, playerX * tileSize / 2, playerY, tileSize / 2, tileSize / 2);
+}
 }
 drawGame();
 function canMove (row, col) {
@@ -274,6 +290,9 @@ if (forwardDirections.length > 0) {
 }
 function updateMonsters (deltaTime) {
 for (let monster of monsters) {
+    if (monster.active === false) {
+        continue;
+    }
     let distance = monsterSpeed * deltaTime;
     if (monster.x === monster.col * tileSize && monster.y === monster.row * tileSize) {
         chooseMonsterDirection(monster);
@@ -305,6 +324,7 @@ nextLevelButton.addEventListener("click", function() {
 });
 function nextLevel() {
 if (level >= 3) {
+    location.reload();
     return;
 }
     level++;
@@ -315,10 +335,13 @@ if (level >= 3) {
    gameStarted = false;
    gameOver = false;
    caughtBy = null;
+   weaponAvailable = true;
+   hasWeapon = false;
    keysPressed.clear();
    for (let monster of monsters) {
     monster.row = monster.spawnRow;
     monster.col = monster.spawnCol;
+    monster.active = true;
     monster.x = monster.col * tileSize;
     monster.y = monster.row * tileSize;
     monster.rowDirection = 0;
@@ -329,7 +352,7 @@ if (level >= 3) {
     monsterSpeed = playerSpeed * 0.50;
  }
  else if (level === 3) {
-    monsterSpeed = playerSpeed * 0.65;
+    monsterSpeed = playerSpeed * 0.55;
  }
    gems.length = 0;
    placeGems();
@@ -352,12 +375,23 @@ function showVictoryScreen() {
     victoryScore.textContent = "Score: " + score;
     victoryLevel.textContent = "Level: " + level;
     victoryScreen.hidden = false;
+    if (level === 3) {
+      nextLevelButton.textContent = "Play Again!";
+    }
 }
 function checkCollision () {
     for (let monster of monsters) {
+        if (monster.active === false) {
+            continue;
+        }
         let distanceX = Math.abs(playerX - monster.x);
         let distanceY = Math.abs(playerY - monster.y);
       if (distanceX < tileSize && distanceY < tileSize) {
+        if (hasWeapon === true) {
+            monster.active = false;
+            hasWeapon = false;
+            return;
+        }
         caughtBy = monster;
         gameOver = true;
         return;
@@ -376,6 +410,14 @@ function collectGem() {
             break;
         }
     }
+}
+function collectWeapon() {
+    if(weaponAvailable === true &&
+        playerRow === weaponRow &&
+        playerCol === weaponCol) {
+            weaponAvailable = false;
+            hasWeapon = true;
+        }
 }
 function checkPortal(key) {
 if (playerRow === 10 && playerCol === 0 && key === "ArrowLeft") {
@@ -457,6 +499,7 @@ if (gameOver === true) {
 if (playerX === playerCol * tileSize &&
     playerY === playerRow * tileSize) {
         collectGem();
+        collectWeapon();
     }
 if (gems.length === 0) {
     showVictoryScreen();
