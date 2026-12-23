@@ -354,10 +354,16 @@ if (level >= 3) {
    }
  if (level === 2) {
     monsterSpeed = playerSpeed * 0.50;
+    timeLimit = 50;
  }
  else if (level === 3) {
     monsterSpeed = playerSpeed * 0.55;
+    timeLimit = 45;
  }
+ timeLeft = timeLimit;
+ elapsedTime = 0;
+ timerDisplay.textContent = timeLeft;
+ console.log("Level:", level, "Time Limit:", timeLimit, "Time Left:", timeLeft);
    gems.length = 0;
    placeGems();
    victoryScreen.hidden = true;
@@ -368,8 +374,15 @@ if (level >= 3) {
    requestAnimationFrame(animate);
 }
 function showDefeatScreen () {
-defeatMonster.src = caughtBy.image.src;
-defeatMessage.textContent = caughtBy.name + " caught you!";
+if (timeLeft === 0) {
+    defeatMessage.hidden = true;
+    defeatMonster.textcontent = "Time's Up!";
+}
+else {
+    defeatMonster.hidden = false;
+    defeatMonster.src = caughtBy.image.src;
+    defeatMessage.textContent = caughtBy.name + "caught you!";
+}
 finalScore.textContent = "Score: " + score;
 finalLevel.textContent = "Level: " + level;
 canvas.hidden = true;
@@ -416,12 +429,19 @@ function collectGem() {
     }
 }
 function updateTimer(deltaTime) {
+    if (timeLeft <= 0) {
+        return;
+    }
+
     elapsedTime += deltaTime;
 
     if (elapsedTime >= 1000) {
         timeLeft--;
         elapsedTime -= 1000;
         timerDisplay.textContent = timeLeft;
+        if (timeLeft === 0) {
+            gameOver = true;
+        }
     }
 }
 function collectWeapon() {
