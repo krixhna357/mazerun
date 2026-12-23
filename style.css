@@ -13,9 +13,15 @@ canvas {
     margin: 20px auto;
 }
 #score {
-color : #22D3EE;
-font-size : 24px;
-font-weight : bold;
+    color : #22D3EE;
+    font-size : 24px;
+    font-weight : bold;
+}
+#timer {
+    color : #39FF14;
+    font-size : 24px;
+    font-weight : bold;
+    text-shadow : 0 0 12px #39FF14;
 }
 #defeatScreen, #victoryScreen {
     background-color: #141414;

@@ -77,6 +77,9 @@ monsters[2].image = candleFangImg;
 monsters[3].image = toodStoolImg;
 let score = 0;
 let level = 1;
+let timeimit = 60;
+let timeLeft = 60;
+let elapsedTime = 0;
 let playerSpeed = tileSize / 100;
 let monsterSpeed = playerSpeed * 0.45;
 let detectionRange = 5;
@@ -102,6 +105,7 @@ const directions = [
     {row: 0, col: 1}
  ];
 let scoreDisplay = document.getElementById("score");
+let timerDisplay = document.getElementById("timer");
 let defeatScrean = document.getElementById ("defeatScreen");
 let defeatMonster = document.getElementById ("defeatMonster");
 let defeatMessage = document.getElementById ("defeatMessage");
@@ -411,6 +415,15 @@ function collectGem() {
         }
     }
 }
+function updateTimer(deltaTime) {
+    elapsedTime += deltaTime;
+
+    if (elapsedTime >= 1000) {
+        timeLeft--;
+        elapsedTime -= 1000;
+        timerDisplay.textContent = timeLeft;
+    }
+}
 function collectWeapon() {
     if(weaponAvailable === true &&
         playerRow === weaponRow &&
@@ -487,6 +500,7 @@ function animate(currentTime) {
 
 updatePlayerPosition(deltaTime); 
 if (gameStarted === true) {
+updateTimer(deltaTime);
 updateMonsters(deltaTime);
 checkCollision();
 }
