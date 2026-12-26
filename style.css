@@ -1,7 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 body { 
     background-color: #121212;
     color: white;
-    font-family: Arial, sans-serif;
+    font-family: 'Press Start 2P', monospace;
     text-align: center;
     margin:0;
     padding: 20px;
@@ -78,4 +79,72 @@ canvas {
 }
 #victoryScreen h2 {
     color: #22C55E;
+}
+#startScreen {
+    position: fixed;
+    inset: 0;
+    background-color: #101010;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    z-index: 100;
+    color: white;
+    padding-top: 80px;
+    gap: 25px;
+    text-align: center;
+}
+#startScreen h1 {
+    font-size: 40px;
+    color: #39FF14;
+    text-shadow: 0 0 20px #39FF14;
+    letter-spacing: 3px;
+}
+#playButton {
+    background-color: #9333EA;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+}
+#loadingScreen {
+    position: fixed;
+    inset: 0;
+    background-color: #050505;
+    color: white;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    z-index: 101;
+    font-family: 'Press Start 2P', monospace;
+}
+#loadingScreen h1 {
+    font-size: 16px;
+}
+#loadingPercent {
+    font-size: 14px;
+    margin-top: 20px;
+}
+#loadingBar {
+    width: 260px;
+    height: 12px;
+    border: 3px solid white;
+    padding: 3px;
+}
+#loadingProgress {
+    width: 0%;
+    height: 100%;
+    background: repeating-linear-gradient(
+    to right,
+    white 0px,
+    white 6px,
+    transparent 6px,
+    transparent 9px
+    );
 }

@@ -106,6 +106,35 @@ const directions = [
  ];
 let scoreDisplay = document.getElementById("score");
 let timerDisplay = document.getElementById("timer");
+let startScreen = document.getElementById("startScreen");
+let playButton = document.getElementById("playButton");
+let menuActive = true;
+let loadingScreen = document.getElementById("loadingScreen");
+let loadingProgress = document.getElementById("loadingProgress");
+let loadingPercent = document.getElementById("loadingPercent");
+let progress = 0;
+startScreen.style.display = "none";
+loadingScreen.hidden = false;
+loadingScreen.style.display = "flex";
+progress = 0;
+
+let loadingInterval = setInterval(function() {
+    progress++;
+
+    loadingProgress.style.width = progress + "%";
+    loadingPercent.textContent = progress + "%";
+
+    if (progress >= 100) {
+        clearInterval(loadingInterval);
+        loadingScreen.style.display = "none";
+        startScreen.style.display = "flex";
+      }
+   }, 30);
+
+playButton.addEventListener("click", function() {
+    startScreen.style.display = "none";
+    menuActive = false;
+});
 let defeatScrean = document.getElementById ("defeatScreen");
 let defeatMonster = document.getElementById ("defeatMonster");
 let defeatMessage = document.getElementById ("defeatMessage");
@@ -193,6 +222,9 @@ function canMove (row, col) {
 const keysPressed = new Set();
 document.addEventListener("keydown", function(event) {
     keysPressed.add(event.key);
+    if (menuActive === true) {
+        return;
+    }
 });
 function getPathDistance (startRow, startCol) {
         let queue = [{row: startRow, col: startCol, distance: 0}];

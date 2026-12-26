@@ -8,6 +8,19 @@
 <script src="script.js" defer></script>
 </head>
 <body>
+<div id="startScreen">
+    <h1>MazeRun</h1>
+    <p>Collect. Escape. Survive.</p>
+    <button id="playButton">PLAY GAME</button>
+    <p>Use arrow keys to move</p>
+</div>
+<div id="loadingScreen" hidden>
+    <h1>LOADING...</h1>
+    <div id="loadingBar">
+        <div id="loadingProgress"></div>
+    </div>
+    <p id="loadingPercent">0%</p>
+</div>
 <h1>MazeRun</h1>
 <p>Score: <span id="score">0</span></p>
 <p>Time: <span id="timer">60</span></p>
